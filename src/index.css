@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  /* Light base: cream, white, beige */
+  --color-cream: #faf8f5;
+  --color-white: #ffffff;
+  --color-beige: #f0ebe3;
+  --color-sand: #e8e0d4;
+  --color-warm: #d4c8b8;
+
+  /* Text */
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #4a4a4a;
+  --color-ink-muted: #8a8a8a;
+
+  /* Gold accents from logo */
+  --color-gold-light: #fde68a;
+  --color-gold: #d4af37;
+  --color-gold-mid: #c9a227;
+  --color-gold-dark: #b45309;
+  --color-gold-deep: #92400e;
+
+  /* Semantic tokens */
+  --color-bg: #faf8f5;
+  --color-bg-elevated: #f0ebe3;
+  --color-bg-card: #ffffff;
+  --color-bg-subtle: #f5f1eb;
+  --color-border: #e8e0d4;
+  --color-border-gold: #d4c8b8;
+
+  --color-text: #1a1a1a;
+  --color-text-soft: #4a4a4a;
+  --color-text-muted: #8a8a8a;
+
+  --color-accent-green: #d4af37;
+  --color-accent-gold: #c9a227;
+  --color-accent-blue: #b45309;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold) var(--color-beige);
+  }
+
+  /* WebKit scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-beige);
+    border-radius: 100px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      var(--color-gold-light) 0%,
+      var(--color-gold) 50%,
+      var(--color-gold-mid) 100%
+    );
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      var(--color-gold) 0%,
+      var(--color-gold-mid) 50%,
+      var(--color-gold-dark) 100%
+    );
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--color-cream);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-gold/25 text-ink;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-sand/60;
+  }
+
+  .section-padding {
+    @apply px-5 sm:px-8 lg:px-16 xl:px-24;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(
+      135deg,
+      var(--color-gold-light) 0%,
+      var(--color-gold) 45%,
+      var(--color-gold-mid) 100%
+    );
+  }
+
+  .gold-text {
+    background: linear-gradient(
+      135deg,
+      var(--color-gold-dark) 0%,
+      var(--color-gold) 50%,
+      var(--color-gold-mid) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card-luxury {
+    @apply bg-white border border-sand/70 rounded-3xl;
+    box-shadow: 0 4px 24px rgba(26, 26, 26, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.12);
+  }
+
+  .btn-primary {
+    background: linear-gradient(
+      135deg,
+      var(--color-gold-light) 0%,
+      var(--color-gold) 50%,
+      var(--color-gold-mid) 100%
+    );
+    border: 1px solid rgba(212, 175, 55, 0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 8px 32px rgba(212, 175, 55, 0.35);
+  }
+
+  .btn-secondary {
+    @apply bg-beige border border-sand;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-sand/50 border-gold/30;
+    box-shadow: 0 4px 20px rgba(26, 26, 26, 0.06);
+  }
+
+  .btn-outline {
+    @apply bg-white/80 border border-sand backdrop-blur-sm;
+  }
+
+  .btn-outline:hover {
+    @apply border-gold/50 bg-white;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.12);
+  }
+
+  .btn-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%
+    );
+  }
+}
